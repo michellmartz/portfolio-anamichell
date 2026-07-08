@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ana Michell Martínez — Market Research, Social Listening & Digital Strategy. Based in Madrid.">
+  <title>Ana Michell Martínez</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:      #F4F0EA;
+      --paper:      #EDE8DF;
+      --white:      #FEFCF8;
+      --espresso:   #1E1108;
+      --walnut:     #3D2414;
+      --muted:      #7A6E65;
+      --border:     #D8D0C4;
+      --gold:       #C9A96E;
+      --gold-light: #F0E4C4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.45s; }
+
+    /* ══════════════════════════════════
+       NAV
+    ══════════════════════════════════ */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.6rem 2.5rem;
+      transition: background 0.35s, padding 0.35s, box-shadow 0.35s;
+    }
+    #nav.scrolled {
+      background: rgba(244,240,234,0.96);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2.5rem;
+      box-shadow: 0 1px 24px rgba(30,17,8,0.07);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.35rem; font-weight: 600;
+      text-decoration: none; letter-spacing: 0.02em;
+      color: var(--espresso);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--walnut); font-weight: 400;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .nav-toggle span {
+      display: block; width: 22px; height: 1.5px;
+      background: var(--espresso); transition: 0.3s;
+    }
+
+    /* ══════════════════════════════════
+       HERO
+    ══════════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: center; gap: 4rem;
+      max-width: 1200px; margin: 0 auto;
+      padding: 9rem 2rem 5rem;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 1.6rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 2rem; height: 1px; background: var(--gold);
+    }
+    .hero-name {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(3.2rem, 5.5vw, 5.8rem);
+      font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.8rem;
+    }
+    .hero-name em { font-style: italic; font-weight: 400; }
+
+    .hero-tagline-wrap {
+      font-size: 1.05rem; color: var(--muted);
+      margin-bottom: 0.4rem; min-height: 1.8em;
+      font-weight: 300;
+    }
+    #typed {
+      color: var(--espresso); font-weight: 400;
+      border-right: 2px solid var(--gold);
+      animation: blink 0.85s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{border-color:var(--gold)} 50%{border-color:transparent} }
+
+    .hero-sub {
+      font-size: 0.82rem; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom: 2.8rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+    .btn {
+      padding: 0.85rem 1.9rem;
+      font-size: 0.76rem; letter-spacing: 0.14em;
+      text-transform: uppercase; font-weight: 500;
+      text-decoration: none; cursor: pointer; border: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: all 0.3s;
+    }
+    .btn-dark {
+      background: var(--espresso); color: var(--cream);
+      border: 1px solid var(--espresso);
+    }
+    .btn-dark:hover {
+      background: var(--walnut);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(30,17,8,0.2);
+    }
+    .btn-outline {
+      background: transparent; color: var(--espresso);
+      border: 1px solid var(--espresso);
+    }
+    .btn-outline:hover {
+      background: var(--espresso); color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    .hero-visual { position: relative; }
+    .hero-photo-frame {
+      position: relative;
+      aspect-ratio: 3/4; overflow: hidden; max-height: 560px;
+    }
+    .hero-photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid var(--gold);
+      transform: translate(12px, -12px);
+      pointer-events: none; z-index: 1;
+      transition: transform 0.4s ease;
+    }
+    .hero-photo-frame:hover::after { transform: translate(6px, -6px); }
+    .hero-photo-frame img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+    }
+    .hero-badge {
+      position: absolute; bottom: -0.8rem; right: 1rem;
+      background: var(--espresso); color: var(--gold-light);
+      padding: 0.7rem 1.1rem;
+      font-size: 0.7rem; letter-spacing: 0.12em;
+      text-transform: uppercase; z-index: 2;
+    }
+
+    .hero-scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 0.5rem; opacity: 0.4;
+      font-size: 0.65rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--walnut);
+    }
+    .hero-scroll-hint .line {
+      width: 1px; height: 2.5rem; background: var(--walnut);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+    @keyframes scrollLine {
+      0%   { transform: scaleY(0); transform-origin: top; }
+      50%  { transform: scaleY(1); transform-origin: top; }
+      51%  { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ══════════════════════════════════
+       SECTION SHARED
+    ══════════════════════════════════ */
+    .section-label {
+      font-size: 0.72rem; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 0.8rem;
+      margin-bottom: 0.8rem;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 2rem; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 400; line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .section-title em { font-style: italic; }
+    .section-header { margin-bottom: 4rem; }
+
+    /* ══════════════════════════════════
+       STORY
+    ══════════════════════════════════ */
+    #story {
+      padding: 9rem 0;
+      background: var(--white);
+    }
+    .story-intro {
+      max-width: 680px; margin: 0 auto 6rem;
+      text-align: center;
+    }
+    .story-intro .section-label {
+      justify-content: center;
+    }
+    .story-intro .section-label::before { display: none; }
+    .story-pull {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+      font-weight: 300; font-style: italic;
+      line-height: 1.65; color: var(--walnut);
+    }
+
+    .chapters { display: flex; flex-direction: column; gap: 7rem; }
+
+    .chapter {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 5rem; align-items: center;
+    }
+    .chapter.flip .ch-img { order: 2; }
+    .chapter.flip .ch-content { order: 1; }
+
+    .ch-img {
+      position: relative;
+      aspect-ratio: 4/5; overflow: hidden;
+    }
+    .ch-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.7s ease;
+    }
+    .ch-img:hover img { transform: scale(1.04); }
+    .ch-num {
+      position: absolute; bottom: 1.2rem; left: 1.2rem;
+      font-family: 'Cormorant Garant', serif;
+      font-size: 6rem; font-weight: 700;
+      color: rgba(255,255,255,0.12);
+      line-height: 1; pointer-events: none;
+      user-select: none;
+    }
+    .ch-accent-line {
+      position: absolute; top: 0; right: 0;
+      width: 3px; height: 40%;
+      background: var(--gold);
+    }
+
+    .ch-tag {
+      display: inline-block;
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.28rem 0.75rem;
+      margin-bottom: 1.4rem;
+    }
+    .ch-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      font-weight: 400; line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.4rem;
+    }
+    .ch-title em { font-style: italic; }
+    .ch-body {
+      font-size: 0.93rem; font-weight: 300;
+      color: var(--walnut); line-height: 1.85;
+    }
+    .ch-body p + p { margin-top: 0.9rem; }
+    .ch-quote {
+      margin-top: 1.4rem;
+      padding-left: 1.1rem;
+      border-left: 2px solid var(--gold);
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--espresso); line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════
+       STATS BAND
+    ══════════════════════════════════ */
+    .stats-band {
+      background: var(--espresso);
+      padding: 5.5rem 2rem;
+    }
+    .stats-inner {
+      max-width: 960px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 2rem; text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garant', serif;
+      font-size: clamp(2.4rem, 4vw, 3.8rem);
+      font-weight: 300; color: var(--gold);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .stat-lbl {
+      font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244,240,234,0.5);
+      font-weight: 300;
+    }
+
+    /* ══════════════════════════════════
+       EXPERIENCE
+    ══════════════════════════════════ */
+    #experience { padding: 9rem 0; }
+    .timeline {
+      position: relative; max-width: 780px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute; left: 0; top: 8px; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-item {
+      padding: 0 0 3.5rem 2.4rem;
+      position: relative;
+    }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-item::before {
+      content: '';
+      position: absolute; left: -4px; top: 6px;
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px var(--gold);
+    }
+    .tl-period {
+      font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.3rem;
+    }
+    .tl-role {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.45rem; font-weight: 400;
+      color: var(--espresso); margin-bottom: 0.25rem;
+    }
+    .tl-company {
+      font-size: 0.82rem; color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+    .tl-desc {
+      font-size: 0.88rem; font-weight: 300;
+      color: var(--walnut); line-height: 1.75;
+      max-width: 560px;
+    }
+
+    /* ══════════════════════════════════
+       WORK
+    ══════════════════════════════════ */
+    #work { padding: 9rem 0; background: var(--paper); }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 1.5rem;
+    }
+    .work-grid .span2 { grid-column: span 2; }
+
+    .pcard {
+      background: var(--white);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex; flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .pcard:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 55px rgba(30,17,8,0.1);
+    }
+    .pcard-img {
+      overflow: hidden;
+      background: var(--paper);
+      position: relative;
+    }
+    .pcard-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+    .pcard:hover .pcard-img img { transform: scale(1.05); }
+    .pcard-img-placeholder {
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garant', serif;
+      font-size: 2.5rem; font-weight: 300;
+      color: rgba(30,17,8,0.08);
+    }
+
+    .pcard-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
+    .pcard-cat {
+      font-size: 0.68rem; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+    .pcard-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.35rem; font-weight: 400;
+      color: var(--espresso); line-height: 1.3;
+      margin-bottom: 0.55rem;
+    }
+    .pcard-desc {
+      font-size: 0.83rem; font-weight: 300;
+      color: var(--muted); line-height: 1.65;
+      flex: 1;
+    }
+    .pcard-link {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.72rem; letter-spacing: 0.1em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--espresso);
+      border-bottom: 1px solid var(--espresso);
+      padding-bottom: 1px; margin-top: 1.1rem;
+      transition: color 0.2s, border-color 0.2s;
+      align-self: flex-start;
+    }
+    .pcard-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* dark card variant */
+    .pcard.dark {
+      background: var(--espresso);
+    }
+    .pcard.dark .pcard-title,
+    .pcard.dark .pcard-desc { color: rgba(244,240,234,0.85); }
+    .pcard.dark .pcard-link { color: var(--gold-light); border-color: rgba(201,169,110,0.4); }
+    .pcard.dark .pcard-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ══════════════════════════════════
+       SKILLS
+    ══════════════════════════════════ */
+    #skills { padding: 9rem 0; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(2,1fr);
+      gap: 3.5rem;
+    }
+    .sg-title {
+      font-family: 'Cormorant Garant', serif;
+      font-size: 1.2rem; font-weight: 400;
+      color: var(--espresso); margin-bottom: 1rem;
+      padding-bottom: 0.7rem; border-bottom: 1px solid var(--border);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tag {
+      font-size: 0.78rem; font-weight: 300;
+      padding: 0.35rem 0.85rem;
+      background: var(--paper); color: var(--walnut);
+      border: 1px solid var(--border);
+      transition: all 0.2s; cursor: default;
+    }
+    .tag:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--espresso);
+    }
+    .skills-footer {
+      margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ══════════════════════════════════
+       CONTACT
+    ══════════════════════════════════ */
+    #contact {
+      padding: 9rem 0;
+      background: var(--espresso);
+      text-align: center;
+    }
+    #contact .section-label {
+      justify-content: center; color: var(--gold);
+    }
+    #contact .section-label::before { background: var(--gold); }
+    #contact .section-title { color: var(--cream); }
+    .contact-sub {
+      font-size: 1rem; font-weight: 300;
+      color: rgba(244,240,234,0.55);
+      margin: 1.5rem auto 3rem;
+      max-width: 460px; line-height: 1.7;
+    }
+    .contact-row {
+      display: flex; justify-content: center;
+      gap: 1.2rem; flex-wrap: wrap;
+    }
+    .clink {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      font-size: 0.76rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      color: var(--gold-light);
+      border: 1px solid rgba(201,169,110,0.25);
+      padding: 0.85rem 1.7rem;
+      transition: all 0.3s;
+    }
+    .clink:hover {
+      background: var(--gold); color: var(--espresso);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .clink svg { flex-shrink: 0; }
+
+    /* ══════════════════════════════════
+       FOOTER
+    ══════════════════════════════════ */
+    footer {
+      background: var(--espresso);
+      border-top: 1px solid rgba(201,169,110,0.1);
+      padding: 1.8rem 2rem; text-align: center;
+    }
+    footer p {
+      font-size: 0.72rem; letter-spacing: 0.08em;
+      color: rgba(244,240,234,0.22);
+    }
+
+    /* ══════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════ */
+    @media (max-width: 900px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 7.5rem 1.5rem 4rem;
+        gap: 3rem;
+      }
+      .hero-visual { order: -1; }
+      .hero-photo-frame { max-height: 420px; aspect-ratio: 4/3; }
+
+      .chapter { grid-template-columns: 1fr; gap: 2.5rem; }
+      .chapter.flip .ch-img { order: 0; }
+      .chapter.flip .ch-content { order: 0; }
+
+      .stats-inner { grid-template-columns: repeat(2,1fr); gap: 3rem; }
+
+      .work-grid { grid-template-columns: 1fr; }
+      .work-grid .span2 { grid-column: span 1; }
+
+      .skills-grid { grid-template-columns: 1fr; }
+
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
+        background: rgba(244,240,234,0.97);
+        padding: 1.5rem 2rem; gap: 1.5rem;
+        box-shadow: 0 12px 32px rgba(30,17,8,0.08);
+      }
+    }
+    @media (max-width: 520px) {
+      .hero-ctas { flex-direction: column; }
+      .contact-row { flex-direction: column; align-items: center; }
+      .stats-inner { grid-template-columns: repeat(2,1fr); gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════
+     NAV
+════════════════════════════ -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Ana Michell</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#story">Story</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+<section id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow reveal">Santo Domingo → Madrid</p>
+    <h1 class="hero-name reveal d1">
+      Ana<br><em>Michell</em><br>Martínez
+    </h1>
+    <div class="hero-tagline-wrap reveal d2">
+      <span id="typed"></span>
+    </div>
+    <p class="hero-sub reveal d3">Market Research · Social Listening · Digital Strategy</p>
+    <div class="hero-ctas reveal d4">
+      <a href="#work" class="btn btn-dark">See My Work</a>
+      <a href="assets/cv.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download CV ↗</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal d2">
+    <div class="hero-photo-frame">
+      <img src="assets/img/hero.png" alt="Ana Michell Martínez">
+      <div class="hero-badge">Madrid, Spain ✦</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint">
+    <div class="line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     STORY
+════════════════════════════ -->
+<section id="story">
+  <div class="container">
+
+    <div class="story-intro reveal">
+      <p class="section-label">My Story</p>
+      <p class="story-pull">"I didn't choose communications — I chose a career that could hold everything I love."</p>
+    </div>
+
+    <div class="chapters">
+
+      <!-- 01: The Teacher -->
+      <div class="chapter reveal">
+        <div class="ch-img">
+          <img src="assets/img/teaching.jpg" alt="Student holding a note 'To: Ana'" style="object-position: center 30%;">
+          <span class="ch-num">01</span>
+          <div class="ch-accent-line"></div>
+        </div>
+        <div class="ch-content">
+          <span class="ch-tag">2020 — 2023</span>
+          <h2 class="ch-title">The teacher who learned to <em>read every room</em></h2>
+          <div class="ch-body">
+            <p>Before dashboards and briefings, I was in a classroom — surrounded by 4-year-olds who have absolutely zero patience for unclear communication.</p>
+            <p>I started teaching English in 2020, beginning with children as young as six. When the pandemic hit, I pivoted to remote teaching overnight: adapting lessons, keeping engagement alive through screens, and learning early that the format changes, but the need to connect never does.</p>
+            <p>Over three years I taught everyone from preschoolers to teenagers in private sessions, at the Dominican Americano School both remotely and on-site. What I didn't realize at the time was that I was already building the skills I'd use for the rest of my career — reading a room, managing multiple stakeholders simultaneously (kids, parents, administration, fellow teachers), and making complex things land with any audience.</p>
+            <p>Teaching children is the hardest audience you'll ever have. They tell you immediately when something isn't working.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02: The Communicator -->
+      <div class="chapter flip reveal">
+        <div class="ch-img">
+          <img src="assets/img/studio.jpg" alt="Behind the scenes — media production" style="object-position: center 40%;">
+          <span class="ch-num">02</span>
+          <div class="ch-accent-line"></div>
+        </div>
+        <div class="ch-content">
+          <span class="ch-tag">2022 — 2023</span>
+          <h2 class="ch-title">The communicator who never <em>stayed in one lane</em></h2>
+          <div class="ch-body">
+            <p>I chose my degree because the program was a merger of everything I couldn't pick between: research, creativity, business, consumer behavior. I liked the communications side, the analytical side, and the numbers side — and INTEC's program let me study all of them at once.</p>
+            <p>My CV is a testament to that. While still a student, I was freelancing: brand voice, content strategy, podcast coverage, social media for automotive brands and HR platforms. That wasn't extra — it was essential. It's how I understood what strategy actually looks like when you're the one accountable for results.</p>
+            <p>At Newlink and then at LLYC, I learned institutional communications at scale — managing 60+ media relationships, coordinating press tours, and working across 8 accounts simultaneously. For LicitaHoy, a GovTech startup, I built the communications strategy that helped them stand out from 100+ applicants and win the Banreservas Accelerator Demo Day.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 03: Data Turn -->
+      <div class="chapter reveal">
+        <div class="ch-img">
+          <img src="assets/img/event.png" alt="Ana Michell at a professional event" style="object-position: center 20%;">
+          <span class="ch-num">03</span>
+          <div class="ch-accent-line"></div>
+        </div>
+        <div class="ch-content">
+          <span class="ch-tag">2023 — Present</span>
+          <h2 class="ch-title">When data became the <em>mitochondria of everything</em></h2>
+          <div class="ch-body">
+            <p>In college, I didn't love the formal research course. But I loved researching for everything else — for the strategy assignments, the campaign briefs, the creative projects. The problem wasn't research itself. It was the frame.</p>
+            <p>I got introduced to social listening at a smaller scale — and something clicked. When I joined Ninja SRL and threw myself into it at full scale, I fell completely in love with what you can do with data-driven ideas.</p>
+            <p>I went from 6,000 monthly mentions to over 800,000. I started analyzing digital conversations for banks, government clients, consumer brands, and UNICEF Dominican Republic. I design the research — surveys, focus groups, Perception Analyzer studies — and I present findings directly to C-level and government teams, translating patterns into decisions people can act on.</p>
+            <div class="ch-quote">
+              "Data can be like the mitochondria of the creative process — the powerhouse that makes everything else possible. I love merging insights with how people actually feel and making them feel something through communication."
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04: Madrid -->
+      <div class="chapter flip reveal">
+        <div class="ch-img">
+          <img src="assets/img/madrid.png" alt="Ana Michell — Madrid, Spain" style="object-position: center 30%;">
+          <span class="ch-num">04</span>
+          <div class="ch-accent-line"></div>
+        </div>
+        <div class="ch-content">
+          <span class="ch-tag">2025 — Now</span>
+          <h2 class="ch-title">The next chapter: <em>Madrid</em></h2>
+          <div class="ch-body">
+            <p>Working with data through Ninja made me realize there were more possibilities out there. I was always good at the ideas and the people part — building narratives, reading audiences, turning insights into communication. But I knew I was lacking on the technical side.</p>
+            <p>So in 2025 I packed up and moved to Madrid to pursue a Master's in Digital Business & AI Transformation at Spain Business School. Not because I had everything figured out — but because I saw that the next frontier of what I do lives exactly at the intersection of data, AI, and human behavior.</p>
+            <p>It felt like the perfect moment to learn how to integrate AI into the research and strategy process, and to finally strengthen the technical foundation I'd always been building around. The communicator + the analyst, now learning the tools to go deeper.</p>
+            <p>That's the version of me you'd be working with.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     STATS
+════════════════════════════ -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="reveal">
+      <div class="stat-num"><span class="counter" data-target="800">0</span>K+</div>
+      <div class="stat-lbl">Monthly Mentions Analyzed</div>
+    </div>
+    <div class="reveal d1">
+      <div class="stat-num"><span class="counter" data-target="13">0</span>+</div>
+      <div class="stat-lbl">Brands Managed Simultaneously</div>
+    </div>
+    <div class="reveal d2">
+      <div class="stat-num"><span class="counter" data-target="60">0</span>+</div>
+      <div class="stat-lbl">Media Relationships</div>
+    </div>
+    <div class="reveal d3">
+      <div class="stat-num"><span class="counter" data-target="4">0</span>+</div>
+      <div class="stat-lbl">Years of Experience</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     EXPERIENCE
+════════════════════════════ -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Career Path</p>
+      <h2 class="section-title">Where I've <em>been</em></h2>
+    </div>
+    <div class="timeline">
+
+      <div class="tl-item reveal">
+        <p class="tl-period">Sep 2025 — Present</p>
+        <h3 class="tl-role">Master's in Digital Business & AI</h3>
+        <p class="tl-company">Spain Business School · Madrid, Spain</p>
+        <p class="tl-desc">Specialization in AI and Digital Transformation. Learning to integrate AI into the research and strategy process while deepening technical skills at the intersection of data, business, and human behavior.</p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-period">Nov 2023 — Present</p>
+        <h3 class="tl-role">Market Research & Social Listening Analyst</h3>
+        <p class="tl-company">Ninja SRL · Remote · Banking, Government, FMCG, Logistics, Beauty</p>
+        <p class="tl-desc">Managing 13+ brands with daily, weekly, and quarterly deliverables in parallel. Social conversation analysis at 800K+ monthly mentions using Brandwatch. Design and execution of quantitative & qualitative research (surveys, focus groups, Perception Analyzer). Direct presentations to C-level and government clients. Direct client: UNICEF Dominican Republic.</p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-period">Mar 2023 — Nov 2023</p>
+        <h3 class="tl-role">Corporate Communications Analyst</h3>
+        <p class="tl-company">Llorente & Cuenca (LLYC) · Santo Domingo · Tourism, Tech, Healthcare</p>
+        <p class="tl-desc">Managing relationships with 60+ media outlets across 8 simultaneous accounts. Press releases, media pitches, press tours, influencer brand trips, and government stakeholder coordination. Bilingual copywriting and translation ES/EN.</p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-period">Jan 2022 — Present</p>
+        <h3 class="tl-role">Content & Digital Strategy Consultant</h3>
+        <p class="tl-company">Freelance · Santo Domingo / Madrid (Remote)</p>
+        <p class="tl-desc">Strategic advisory to 7–8 clients on brand voice, content strategy, and editorial planning for social media and podcasts. Notable clients: La Nómina, Bunka Motors, Laboralmente, LicitaHoy, Chequea RD.</p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-period">Jul 2022 — Sep 2022</p>
+        <h3 class="tl-role">Account Coordinator — Internship</h3>
+        <p class="tl-company">Newlink Dominicana · Santo Domingo · Telecom, Logistics, Sustainability</p>
+        <p class="tl-desc">Media monitoring, impact reporting, press releases, and strategic communications proposals for 5–6 accounts.</p>
+      </div>
+
+      <div class="tl-item reveal">
+        <p class="tl-period">2020 — 2023</p>
+        <h3 class="tl-role">English Language Teacher</h3>
+        <p class="tl-company">Dominican Americano School · Santo Domingo</p>
+        <p class="tl-desc">English instruction for students ages 4–19 across preschool, elementary, and private sessions. Pivoted online during the pandemic, managing remote and on-site classes simultaneously.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     WORK
+════════════════════════════ -->
+<section id="work">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Selected Work</p>
+      <h2 class="section-title">Projects & <em>Collaborations</em></h2>
+    </div>
+
+    <div class="work-grid">
+
+      <!-- Featured: Ninja Social Listening -->
+      <a href="https://www.instagram.com/p/DQpHOOWkc4w/?img_index=2&igsh=MTViZHVncXlydTA1YQ==" target="_blank" rel="noopener" class="pcard span2 reveal">
+        <div class="pcard-img" style="aspect-ratio:16/7;">
+          <img src="assets/img/ninja-fest.png" alt="Ninja SRL — Social Listening & Research" style="object-fit:contain; background:#111; padding:1rem;">
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">Social Listening · Market Research · Copywriting</p>
+          <h3 class="pcard-title">Social Intelligence — Ninja SRL</h3>
+          <p class="pcard-desc">Daily monitoring reports, 800K+ monthly mentions, trend analysis, and data-driven insights for government, banking, and consumer clients across the Dominican Republic. Also responsible for the editorial copywriting that translates research into public-facing content.</p>
+          <span class="pcard-link">View on Instagram ↗</span>
+        </div>
+      </a>
+
+      <!-- UNICEF -->
+      <div class="pcard dark reveal d1">
+        <div class="pcard-body" style="justify-content: space-between; flex:1;">
+          <div>
+            <p class="pcard-cat">Field Research · Campaign Measurement</p>
+            <h3 class="pcard-title">UNICEF Dominican Republic</h3>
+            <p class="pcard-desc">Field survey execution, focus groups, social media campaign measurement, and communication strategy for social impact topics. One of the most meaningful projects in my career.</p>
+          </div>
+          <span class="pcard-link" style="margin-top:2rem;">Direct Client — Ninja SRL</span>
+        </div>
+      </div>
+
+      <!-- LicitaHoy -->
+      <a href="https://www.instagram.com/p/C7P2chrP8cD/?igsh=MTY2NmQ0ODBjaWM1NQ==" target="_blank" rel="noopener" class="pcard reveal d2">
+        <div class="pcard-img" style="aspect-ratio:16/9; background:#EAF0FB;">
+          <div class="pcard-img-placeholder" style="height:100%;">LH</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">PR · Startup Communications</p>
+          <h3 class="pcard-title">LicitaHoy</h3>
+          <p class="pcard-desc">Multi-channel communications strategy, press release writing, media placement, and interview management that helped the startup win the Banreservas Accelerator Demo Day from 100+ applicants.</p>
+          <span class="pcard-link">View Coverage ↗</span>
+        </div>
+      </a>
+
+      <!-- Chequea RD -->
+      <a href="https://www.instagram.com/reel/C7NrUvsO8Qi/?igsh=MTV3ejlhaXRhMmxvZQ==" target="_blank" rel="noopener" class="pcard reveal">
+        <div class="pcard-img" style="aspect-ratio:16/9; background:#FFF5EC;">
+          <div class="pcard-img-placeholder" style="height:100%; color:rgba(255,140,0,0.15);">✓</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">PR · Launch Communications</p>
+          <h3 class="pcard-title">Chequea RD × Uber</h3>
+          <p class="pcard-desc">Press release and media follow-up for the launch of Chequea's exclusive Uber partnership. Coverage landed in Listín Diario, El País, and 5+ national outlets.</p>
+          <span class="pcard-link">View Reel ↗</span>
+        </div>
+      </a>
+
+      <!-- Ninja Thinking editorial -->
+      <a href="https://www.instagram.com/p/DW7E3cxDBaB/?igsh=c3BneGhzZ2dma253" target="_blank" rel="noopener" class="pcard reveal d1">
+        <div class="pcard-img" style="aspect-ratio:16/9; background:#0A0A0A;">
+          <div class="pcard-img-placeholder" style="height:100%; color:rgba(255,255,255,0.07); font-size:1.8rem;">ninja<br>thinking</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">Content Strategy · Trend Research</p>
+          <h3 class="pcard-title">Ninja Thinking — Editorial</h3>
+          <p class="pcard-desc">Social media copy and editorial presentation of research reports and trend studies, including <em>Cultural Capital: Scent, Identity and Luxury in Latin America & the Caribbean</em>.</p>
+          <span class="pcard-link">View on Instagram ↗</span>
+        </div>
+      </a>
+
+      <!-- Content strategy clients -->
+      <a href="https://www.instagram.com/p/C7LUnDYORGU/?igsh=ZDR0dzBnNDdvb2Nk" target="_blank" rel="noopener" class="pcard reveal d2">
+        <div class="pcard-img" style="aspect-ratio:16/9; background:#1A1030;">
+          <div class="pcard-img-placeholder" style="height:100%; color:rgba(255,255,255,0.06);">strategy</div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-cat">Content Strategy · Advisory</p>
+          <h3 class="pcard-title">La Nómina · Bunka Motors · Laboralmente</h3>
+          <p class="pcard-desc">Brand voice, content calendars, and multichannel editorial strategy for podcasts, automotive brands, and HR platforms. Event coverage for ADOARH Congress 2023.</p>
+          <span class="pcard-link">View Work ↗</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     SKILLS
+════════════════════════════ -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Toolkit</p>
+      <h2 class="section-title">What I <em>bring</em></h2>
+    </div>
+
+    <div class="skills-grid">
+      <div class="reveal">
+        <h3 class="sg-title">Market Research</h3>
+        <div class="tags">
+          <span class="tag">Social Listening</span>
+          <span class="tag">Focus Groups</span>
+          <span class="tag">Brandwatch</span>
+          <span class="tag">Perception Analyzer</span>
+          <span class="tag">Quantitative Surveys</span>
+          <span class="tag">Field Research</span>
+          <span class="tag">Brand Perception</span>
+          <span class="tag">Competitive Benchmarking</span>
+        </div>
+      </div>
+      <div class="reveal d1">
+        <h3 class="sg-title">Data & Analytics</h3>
+        <div class="tags">
+          <span class="tag">Power BI</span>
+          <span class="tag">Looker Studio</span>
+          <span class="tag">Excel</span>
+          <span class="tag">Google Sheets</span>
+          <span class="tag">Falcon by Brandwatch</span>
+          <span class="tag">Executive Reporting</span>
+          <span class="tag">Consumer Insights</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <h3 class="sg-title">Communications & Strategy</h3>
+        <div class="tags">
+          <span class="tag">PR & Media Relations</span>
+          <span class="tag">Corporate Communications</span>
+          <span class="tag">Content Strategy</span>
+          <span class="tag">Copywriting ES/EN</span>
+          <span class="tag">Press Releases</span>
+          <span class="tag">Stakeholder Management</span>
+          <span class="tag">Brand Voice</span>
+          <span class="tag">Editorial Planning</span>
+        </div>
+      </div>
+      <div class="reveal d3">
+        <h3 class="sg-title">Digital & AI</h3>
+        <div class="tags">
+          <span class="tag">Claude</span>
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Prompt Engineering</span>
+          <span class="tag">AI-Assisted Research</span>
+          <span class="tag">Meta Ads</span>
+          <span class="tag">Google Ads</span>
+          <span class="tag">Canva</span>
+          <span class="tag">Adobe Creative</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="skills-footer reveal">
+      <h3 class="sg-title" style="max-width:200px;">Languages</h3>
+      <div class="tags">
+        <span class="tag">Spanish — Native</span>
+        <span class="tag">English — Advanced C1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     CONTACT
+════════════════════════════ -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header reveal">
+      <p class="section-label">Get In Touch</p>
+      <h2 class="section-title">Let's <em>work together</em></h2>
+    </div>
+    <p class="contact-sub reveal">Whether you need research that tells a real story, communications that move, or a fresh strategic perspective — I'd love to hear from you.</p>
+    <div class="contact-row reveal d1">
+      <a href="mailto:anamichell.martz@gmail.com" class="clink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        Email
+      </a>
+      <a href="https://linkedin.com/in/anamichellmartinez" target="_blank" rel="noopener" class="clink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="tel:+34617116806" class="clink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.69A2 2 0 012.18 1h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.91 8.15a16 16 0 006.29 6.29l1.51-1.52a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +34 617 116 806
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+<footer>
+  <p>© 2025 Ana Michell Martínez &nbsp;·&nbsp; Santo Domingo → Madrid</p>
+</footer>
+
+<!-- ════════════════════════════
+     SCRIPTS
+════════════════════════════ -->
+<script>
+  // ── Nav scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ── Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // ── Scroll reveal
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Hero reveals fire immediately after load
+  window.addEventListener('load', () => {
+    document.querySelectorAll('#hero .reveal').forEach(el => el.classList.add('visible'));
+  });
+
+  // ── Typing effect
+  const PHRASES = [
+    'turning conversations into strategy.',
+    'where data meets human behavior.',
+    'making research that moves decisions.',
+    'the space between insight and action.'
+  ];
+  let pi = 0, ci = 0, del = false;
+  const typed = document.getElementById('typed');
+  function tick() {
+    const p = PHRASES[pi];
+    del ? ci-- : ci++;
+    typed.textContent = p.slice(0, ci);
+    let ms = del ? 35 : 75;
+    if (!del && ci === p.length)       { ms = 2200; del = true; }
+    else if (del && ci === 0)          { del = false; pi = (pi + 1) % PHRASES.length; ms = 350; }
+    setTimeout(tick, ms);
+  }
+  tick();
+
+  // ── Counter animation
+  const cio = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const end = +el.dataset.target;
+      const dur = 1600;
+      const step = end / (dur / 16);
+      let cur = 0;
+      const run = () => {
+        cur = Math.min(cur + step, end);
+        el.textContent = Math.floor(cur);
+        if (cur < end) requestAnimationFrame(run);
+      };
+      requestAnimationFrame(run);
+      cio.unobserve(el);
+    });
+  }, { threshold: 0.6 });
+  document.querySelectorAll('.counter').forEach(c => cio.observe(c));
+</script>
+
+</body>
+</html>
